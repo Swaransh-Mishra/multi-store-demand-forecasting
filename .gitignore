@@ -1,0 +1,36 @@
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Raw datasets: retain only the test file needed by the dashboard
+data/raw/*
+!data/raw/test.csv
+
+# Processed datasets
+data/processed/*
+
+# Temporary files
+*.log
