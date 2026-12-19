@@ -1,10 +1,13 @@
 # Multi-Store Demand Forecasting & Planning
 
-An end-to-end retail demand forecasting project focused on predicting daily product demand across multiple stores and product families. Built using historical retail sales data, machine learning models, classical time-series benchmarking, chronological backtesting, and an interactive Streamlit dashboard.
+> An end-to-end retail demand forecasting project using time-series analysis and machine learning to predict daily product demand across multiple stores and product families.
 
-The project develops a structured forecasting workflow to support demand planning and provide visibility into expected sales across different stores and product categories.
+The project combines statistical benchmarking, machine-learning models, chronological backtesting, and an interactive Streamlit dashboard to support data-driven retail demand planning.
+
+**🚀 [Live Dashboard](https://multi-store-demand-forecasting-zu4xn9mccmktfpdvsmrtrv.streamlit.app/)**
 
 ---
+
 <p align="center">
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
@@ -14,7 +17,7 @@ The project develops a structured forecasting workflow to support demand plannin
 ![LightGBM](https://img.shields.io/badge/LightGBM-02569B?style=for-the-badge)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 
-</p>
+</p>>
 
 ## Project Snapshot
 
@@ -38,24 +41,18 @@ The project develops a structured forecasting workflow to support demand plannin
 
 ## Business Problem
 
-Retail businesses operate across multiple stores and product categories, where demand can vary considerably over time.
+Retail demand varies across stores, product families, and time periods due to differences in purchasing behaviour, seasonality, promotions, and other influencing factors. Accurately forecasting this demand is essential for anticipating inventory requirements and supporting effective retail planning.
 
-Accurate demand forecasting is important for planning inventory, allocating stock, and anticipating changes in product demand. However, forecasting across numerous store and product-family combinations introduces additional complexity due to differences in historical sales patterns, seasonal behaviour, promotions, and other influencing factors.
-
-The objective of this project is to develop a systematic forecasting solution that uses historical retail data to estimate daily demand across multiple stores and product families.
+This project addresses the challenge by developing a multi-series forecasting solution for daily demand prediction across multiple stores and product families.
 
 ## Project Objectives
 
-- Prepare and integrate historical retail sales data with relevant supporting datasets.
-- Explore historical demand patterns across stores, product families, and time periods.
-- Develop forecasting features using historical demand, lagged values, rolling statistics, calendar information, and relevant external variables.
-- Establish baseline forecasting approaches and evaluate a classical SARIMA/SARIMAX benchmark.
-- Develop and compare machine-learning forecasting models, including LightGBM and XGBoost.
-- Evaluate forecasting performance using chronological validation and temporal backtesting.
-- Compare models using MAE, RMSE, and WAPE.
-- Select a suitable forecasting model based on backtesting performance.
-- Generate demand forecasts for the supplied Kaggle test period.
-- Build an interactive Streamlit dashboard to explore forecast results and download predictions.
+- Prepare and integrate historical retail sales and supporting datasets.
+- Analyse demand trends, seasonality, and store–product variations.
+- Develop historical, calendar, promotion, and external forecasting features.
+- Evaluate statistical and machine-learning forecasting approaches through chronological backtesting.
+- Select the best-performing model and generate forecasts for the Kaggle test period.
+- Develop an interactive dashboard for forecast exploration and prediction downloads.
 
 
 ---
@@ -93,26 +90,24 @@ The dataset contains historical daily sales information across multiple stores a
 
 ## Data Preparation and Integration
 
-The raw datasets were processed and integrated to create a consolidated modelling dataset suitable for demand analysis and forecasting.
+The raw datasets were integrated and processed to create a consolidated dataset for retail demand analysis and forecasting.
 
 The preparation workflow included:
 
-- Loading and inspecting the historical sales and supporting datasets.
+- Loading and inspecting historical sales and supporting datasets.
 - Converting date columns into appropriate datetime formats.
 - Integrating store information, oil prices, holidays and events, and transaction data with historical sales.
-- Handling missing values in the integrated dataset.
+- Handling missing values and checking data consistency.
 - Preserving the store and product-family structure required for forecasting.
-- Preparing the corresponding test-period data and future forecasting features.
+- Preparing test-period data and the corresponding future forecasting features.
 
 ### Historical Time-Series Continuity
 
-The historical data was checked for continuity across each store–product-family series. Known Christmas closure dates (December 25, 2013–2016) were retained as zero-demand observations to preserve the regular daily time-series structure.
+Historical data was checked for continuity across each store–product-family series. Known Christmas closure dates (December 25, 2013–2016) were retained as zero-demand observations to maintain a regular daily time-series structure.
 
-This ensured that lag-based features and the classical seasonal forecasting benchmark used a consistent historical date sequence.
+This supported consistent lag-based feature generation and classical seasonal forecasting.
 
 ### Data Quality Checks
-
-The integrated dataset was checked to ensure that it was suitable for downstream analysis and modelling.
 
 | Validation Check | Result |
 |---|---:|
@@ -120,31 +115,27 @@ The integrated dataset was checked to ensure that it was suitable for downstream
 | Duplicate Date–Store–Family Records | 0 |
 | Future Feature Missing Values | 0 |
 
-These checks helped establish a consistent dataset for exploratory analysis and forecasting feature development.
-
 ---
 
 ## Exploratory Data Analysis
 
-Exploratory Data Analysis was performed to understand historical retail demand behaviour and identify patterns that could inform the forecasting approach.
-
-The analysis examined sales trends over time, weekly demand patterns, and differences in demand across stores and product families.
+Exploratory Data Analysis was performed to identify historical demand patterns, trends, seasonality, and variations across stores and product families.
 
 ### 1. Monthly Sales Trend
 
-The monthly sales trend was examined to understand how aggregate retail demand evolved throughout the historical period.
+Monthly aggregate sales were examined to understand how retail demand evolved over the historical period.
 
 ![Monthly Total Sales Trend](assets/images/monthly_sales_trend.png)
 
 ### 2. Weekly Demand Seasonality
 
-Average sales were analysed across the days of the week to investigate recurring weekly demand patterns.
+Average sales across the days of the week were analysed to identify recurring weekly demand patterns.
 
 ![Average Sales by Day of Week](assets/images/weekly_seasonality.png)
 
 ### Key Areas of EDA
 
-Additional exploratory analysis covered:
+Additional analysis covered:
 
 - Daily and annual sales trends.
 - Sales distribution across stores.
@@ -153,7 +144,7 @@ Additional exploratory analysis covered:
 - Promotion-related demand behaviour.
 - Oil price trends and their relationship with the retail dataset.
 
-The findings from this analysis informed the subsequent forecasting strategy and feature engineering process.
+These findings helped inform the forecasting strategy and feature engineering process.
 
 
 ---
@@ -196,16 +187,12 @@ The main feature groups included:
 
 ## Forecasting Approaches and Models
 
-Multiple forecasting approaches were investigated to establish meaningful baselines and evaluate more advanced forecasting methods.
-
 ### 1. Baseline Forecasting
 
-Simple forecasting approaches were established as reference points for evaluating model improvements.
+Two simple forecasting approaches were established as reference points for model evaluation:
 
 - **Naive Forecast:** Uses the most recently observed demand as the forecast for subsequent periods.
 - **Seasonal Naive Forecast:** Uses demand from the corresponding previous seasonal period as the forecast.
-
-These approaches provide reference performance against which more advanced models can be assessed.
 
 ### 2. Classical Statistical Forecasting
 
@@ -218,19 +205,18 @@ These approaches provide reference performance against which more advanced model
 - **Seasonality:** 7-day weekly cycle.
 - **Forecast Horizon:** 16 days.
 
-The model was used as a statistical benchmark and evaluated separately from the multi-series machine-learning comparison.
+The model was evaluated separately from the multi-series machine-learning comparison.
 
 ### 3. Machine Learning Forecasting
 
-Machine-learning models were developed to capture relationships between historical demand, temporal features, promotions, and other relevant variables across multiple store–product-family combinations.
+Machine-learning models were developed to capture relationships between historical demand, temporal features, promotions, and other relevant variables across store–product-family combinations.
 
 | Model | Approach |
 |---|---|
 | LightGBM | Gradient boosting using decision trees |
 | XGBoost | Gradient boosting using decision trees |
 
-Both models were tuned and evaluated through chronological backtesting to assess their forecasting performance.
-
+Both models were tuned and evaluated through chronological backtesting.
 ---
 
 ## Backtesting and Evaluation Strategy
@@ -319,9 +305,7 @@ Based on these results, **Tuned XGBoost was selected as the final forecasting mo
 
 ## Final Model Training and Forecast Generation
 
-Following model selection, the final XGBoost model was trained using the available historical training data.
-
-The trained model was then used to generate recursive daily demand forecasts for the supplied Kaggle test dataset.
+Following model selection, the tuned XGBoost model was trained using the available historical training data and used to generate recursive daily demand forecasts for the Kaggle test period.
 
 ### Final Forecast Configuration
 
@@ -336,33 +320,22 @@ The trained model was then used to generate recursive daily demand forecasts for
 | Total Forecast Records | 28,512 |
 | Output File | `outputs/final_forecast_submission.csv` |
 
-The final prediction output contains the required record identifiers and corresponding forecast values.
+The output contains the required record identifiers and corresponding forecast values.
 
 ### Forecast Output Validation
 
-The generated forecast file was validated to ensure that it was suitable for downstream dashboard use and submission formatting.
+The generated forecast file was validated for structural correctness and prediction integrity, including:
 
-The validation included:
+- Expected number of forecast records.
+- Matching forecast identifiers with the supplied test dataset.
+- Missing and duplicate identifiers.
+- Negative and non-finite predictions.
+- Expected output columns and structure.
 
-- Checking the expected number of forecast records.
-- Verifying that forecast identifiers matched the supplied test dataset.
-- Checking for missing and duplicate identifiers.
-- Checking predictions for negative and non-finite values.
-- Confirming the expected output columns and structure.
-
----
-
-## Forecast Evaluation Scope
-
-The backtesting metrics presented above represent the measured forecasting performance on historical validation periods.
-
-The final Kaggle test-period predictions cover August 16–31, 2017. Since actual sales values for this supplied test period are not available in the project dataset, these predictions are presented as generated forecasts rather than as independently measured test-set accuracy.
-
-The final predictions are subsequently used by the Streamlit dashboard for interactive forecast exploration.
-
-
+- The backtesting metrics represent performance on historical validation periods. Actual sales for the Kaggle test period (August 16–31, 2017) are unavailable, so the generated predictions are presented as forecasts rather than independently measured test-set accuracy.
 
 ---
+
 
 ## Interactive Forecasting Dashboard
 
@@ -477,8 +450,8 @@ Follow the steps below to set up the project locally.
 ### 1. Clone the Repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd <YOUR_PROJECT_FOLDER>
+git clone https://github.com/Swaransh-Mishra/multi-store-demand-forecasting.git
+cd multi-store-demand-forecasting
 ```
 
 ### 2. Create a Virtual Environment
@@ -594,9 +567,8 @@ Multi-Store-Demand-Forecasting/
 ## Project Limitations
 
 - The final forecasts cover the supplied Kaggle test period of August 16–31, 2017.
-- Final test-period accuracy cannot be independently measured using the supplied test dataset because actual sales values are not provided.
-- SARIMA/SARIMAX was evaluated as a statistical benchmark on a representative store–product-family series rather than as the final multi-series forecasting solution.
-- The Streamlit dashboard visualises the generated forecast output and does not retrain models or generate arbitrary future forecasts.
+- Final test-period accuracy cannot be independently measured because actual sales values are not provided in the supplied test dataset.
+- SARIMA/SARIMAX was evaluated on a representative store–product-family series rather than across all store–product-family combinations.
 - Forecasting performance may vary across individual stores, product families, and demand patterns.
 
 ## Future Improvements
@@ -613,9 +585,9 @@ Potential extensions to the project include:
 
 ## Conclusion
 
-This project demonstrates an end-to-end retail demand forecasting workflow, covering data preparation, exploratory analysis, feature engineering, statistical benchmarking, machine-learning model evaluation, and final forecast generation.
+This project demonstrates an end-to-end retail demand forecasting solution, covering data preparation, exploratory analysis, feature engineering, model evaluation, and final forecast generation.
 
-By selecting XGBoost through chronological backtesting and making the resulting predictions accessible through an interactive Streamlit dashboard, the project brings together forecasting methodology and practical retail demand analysis in a single solution.
+Through chronological backtesting, XGBoost was selected as the best-performing multi-series forecasting model. The resulting forecasts were then made accessible through an interactive Streamlit dashboard, bringing together forecasting methodology and practical retail demand analysis.
 
 ### Connect with Me
 
