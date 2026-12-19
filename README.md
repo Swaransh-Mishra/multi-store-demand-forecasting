@@ -17,7 +17,7 @@ The project combines statistical benchmarking, machine-learning models, chronolo
 ![LightGBM](https://img.shields.io/badge/LightGBM-02569B?style=for-the-badge)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 
-</p>>
+---
 
 ## Project Snapshot
 
@@ -45,6 +45,8 @@ Retail demand varies across stores, product families, and time periods due to di
 
 This project addresses the challenge by developing a multi-series forecasting solution for daily demand prediction across multiple stores and product families.
 
+---
+
 ## Project Objectives
 
 - Prepare and integrate historical retail sales and supporting datasets.
@@ -63,6 +65,8 @@ This project uses the [Store Sales - Time Series Forecasting dataset](https://ww
 
 The dataset contains historical daily sales information across multiple stores and product families, along with supporting information that helps explain retail demand patterns.
 
+---
+
 ### Datasets Used
 
 | Dataset | Description |
@@ -73,6 +77,8 @@ The dataset contains historical daily sales information across multiple stores a
 | `oil.csv` | Daily oil price information. |
 | `holidays_events.csv` | Holiday and event information relevant to the retail calendar. |
 | `transactions.csv` | Historical daily transaction counts by store. |
+
+---
 
 ### Dataset Scale
 
@@ -101,11 +107,15 @@ The preparation workflow included:
 - Preserving the store and product-family structure required for forecasting.
 - Preparing test-period data and the corresponding future forecasting features.
 
+---
+
 ### Historical Time-Series Continuity
 
 Historical data was checked for continuity across each store–product-family series. Known Christmas closure dates (December 25, 2013–2016) were retained as zero-demand observations to maintain a regular daily time-series structure.
 
 This supported consistent lag-based feature generation and classical seasonal forecasting.
+
+---
 
 ### Data Quality Checks
 
@@ -132,6 +142,8 @@ Monthly aggregate sales were examined to understand how retail demand evolved ov
 Average sales across the days of the week were analysed to identify recurring weekly demand patterns.
 
 ![Average Sales by Day of Week](assets/images/weekly_seasonality.png)
+
+---
 
 ### Key Areas of EDA
 
@@ -183,6 +195,7 @@ The main feature groups included:
 
 - **Target Leakage Prevention:** Rolling statistics were calculated using historical observations shifted by one day.
 - **Recursive Feature Updates:** Previously generated predictions were incorporated into the historical context when generating subsequent forecast days.
+- 
 ---
 
 ## Forecasting Approaches and Models
@@ -225,6 +238,8 @@ A chronological backtesting strategy was implemented to evaluate forecasting per
 
 Instead of randomly splitting the time-series data, the evaluation used historical training periods followed by future validation periods.
 
+---
+
 ### Backtesting Configuration
 
 | Parameter | Configuration |
@@ -241,6 +256,8 @@ Instead of randomly splitting the time-series data, the evaluation used historic
 - **Forecasting:** Recursive predictions generated one day at a time.
 - **Evaluation:** Actual and predicted demand compared across store–product-family combinations.
 - **Repeated Evaluation:** The process was performed across four chronological origins.
+
+---
 
 ### Evaluation Metrics
 
@@ -265,6 +282,8 @@ The forecasting models were evaluated using the chronological backtesting strate
 
 The comparison focused on three evaluation metrics: Mean Absolute Error (MAE), Root Mean Squared Error (RMSE), and Weighted Absolute Percentage Error (WAPE).
 
+---
+
 ### Backtesting Performance Comparison
 
 | Model | MAE | RMSE | WAPE |
@@ -272,6 +291,8 @@ The comparison focused on three evaluation metrics: Mean Absolute Error (MAE), R
 | Seasonal Naive | 94.45 | 393.99 | 18.83% |
 | Tuned LightGBM | 71.58 | 288.74 | 14.27% |
 | **Tuned XGBoost** | **69.25** | **287.51** | **13.81%** |
+
+---
 
 ### SARIMA Benchmark Results
 
@@ -284,6 +305,8 @@ SARIMA was evaluated separately on a representative store–product-family serie
 | WAPE | 12.54% |
 
 These results represent a single store–product-family series and are therefore not directly comparable with the global machine-learning model results.
+
+---
 
 ### Model Selection
 
@@ -322,6 +345,8 @@ Following model selection, the tuned XGBoost model was trained using the availab
 
 The output contains the required record identifiers and corresponding forecast values.
 
+---
+
 ### Forecast Output Validation
 
 The generated forecast file was validated for structural correctness and prediction integrity, including:
@@ -343,6 +368,8 @@ An interactive Streamlit dashboard was developed to make the generated demand fo
 
 The dashboard reads the final forecast output and combines it with the supplied test dataset to provide store-level, product-family-level, and date-based forecast analysis.
 
+---
+
 ### Dashboard Overview
 
 The overview section provides a summary of the generated forecasts through key performance indicators and visualisations.
@@ -355,6 +382,8 @@ The overview section provides a summary of the generated forecasts through key p
 - Number of stores and product families covered.
 - Daily forecast demand trend.
 - Demand distribution across stores and product families.
+
+---
 
 ### Forecast Exploration and Details
 
@@ -410,6 +439,7 @@ Forecast CSV Output
           v
 Streamlit Dashboard
 ```
+---
 
 ### Reusable Components
 
@@ -571,6 +601,8 @@ Multi-Store-Demand-Forecasting/
 - SARIMA/SARIMAX was evaluated on a representative store–product-family series rather than across all store–product-family combinations.
 - Forecasting performance may vary across individual stores, product families, and demand patterns.
 
+---
+
 ## Future Improvements
 
 Potential extensions to the project include:
@@ -588,6 +620,8 @@ Potential extensions to the project include:
 This project demonstrates an end-to-end retail demand forecasting solution, covering data preparation, exploratory analysis, feature engineering, model evaluation, and final forecast generation.
 
 Through chronological backtesting, XGBoost was selected as the best-performing multi-series forecasting model. The resulting forecasts were then made accessible through an interactive Streamlit dashboard, bringing together forecasting methodology and practical retail demand analysis.
+
+---
 
 ### Connect with Me
 
