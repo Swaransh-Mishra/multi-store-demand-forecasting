@@ -1,4 +1,4 @@
-# Multi-Store Demand Forecasting & Planning
+# Multi-Store Demand Forecasting & Planning:
 
 > An end-to-end retail demand forecasting project using time-series analysis and machine learning to predict daily product demand across multiple stores and product families.
 
@@ -19,7 +19,7 @@ The project combines statistical benchmarking, machine-learning models, chronolo
 
 ---
 
-## Project Snapshot
+## Project Snapshot:
 
 | Category | Details |
 |---|---|
@@ -39,7 +39,7 @@ The project combines statistical benchmarking, machine-learning models, chronolo
 
 ---
 
-## Business Problem
+## Business Problem:
 
 Retail demand varies across stores, product families, and time periods due to differences in purchasing behaviour, seasonality, promotions, and other influencing factors. Accurately forecasting this demand is essential for anticipating inventory requirements and supporting effective retail planning.
 
@@ -47,7 +47,7 @@ This project addresses the challenge by developing a multi-series forecasting so
 
 ---
 
-## Project Objectives
+## Project Objectives:
 
 - Prepare and integrate historical retail sales and supporting datasets.
 - Analyse demand trends, seasonality, and store–product variations.
@@ -59,7 +59,7 @@ This project addresses the challenge by developing a multi-series forecasting so
 
 ---
 
-## Dataset Overview
+## Dataset Overview:
 
 This project uses the [Store Sales - Time Series Forecasting dataset](https://www.kaggle.com/competitions/store-sales-time-series-forecasting/data) from Kaggle, provided by Corporación Favorita, an Ecuadorian grocery retailer.
 
@@ -67,7 +67,7 @@ The dataset contains historical daily sales information across multiple stores a
 
 ---
 
-### Datasets Used
+### Datasets Used:
 
 | Dataset | Description |
 |---|---|
@@ -80,7 +80,7 @@ The dataset contains historical daily sales information across multiple stores a
 
 ---
 
-### Dataset Scale
+### Dataset Scale:
 
 | Data Attribute | Value |
 |---|---:|
@@ -94,7 +94,7 @@ The dataset contains historical daily sales information across multiple stores a
 
 ---
 
-## Data Preparation and Integration
+## Data Preparation and Integration:
 
 The raw datasets were integrated and processed to create a consolidated dataset for retail demand analysis and forecasting.
 
@@ -109,7 +109,7 @@ The preparation workflow included:
 
 ---
 
-### Historical Time-Series Continuity
+### Historical Time-Series Continuity:
 
 Historical data was checked for continuity across each store–product-family series. Known Christmas closure dates (December 25, 2013–2016) were retained as zero-demand observations to maintain a regular daily time-series structure.
 
@@ -117,7 +117,7 @@ This supported consistent lag-based feature generation and classical seasonal fo
 
 ---
 
-### Data Quality Checks
+### Data Quality Checks:
 
 | Validation Check | Result |
 |---|---:|
@@ -127,17 +127,17 @@ This supported consistent lag-based feature generation and classical seasonal fo
 
 ---
 
-## Exploratory Data Analysis
+## Exploratory Data Analysis:
 
 Exploratory Data Analysis was performed to identify historical demand patterns, trends, seasonality, and variations across stores and product families.
 
-### 1. Monthly Sales Trend
+### 1. Monthly Sales Trend:
 
 Monthly aggregate sales were examined to understand how retail demand evolved over the historical period.
 
 ![Monthly Total Sales Trend](assets/images/monthly_sales_trend.png)
 
-### 2. Weekly Demand Seasonality
+### 2. Weekly Demand Seasonality:
 
 Average sales across the days of the week were analysed to identify recurring weekly demand patterns.
 
@@ -145,7 +145,7 @@ Average sales across the days of the week were analysed to identify recurring we
 
 ---
 
-### Key Areas of EDA
+### Key Areas of EDA:
 
 Additional analysis covered:
 
@@ -161,7 +161,7 @@ These findings helped inform the forecasting strategy and feature engineering pr
 
 ---
 
-## Forecasting Methodology
+## Forecasting Methodology:
 
 The forecasting workflow was designed to evaluate different approaches to retail demand prediction, progressing from simple baseline methods to classical statistical forecasting and machine-learning models.
 
@@ -176,7 +176,7 @@ The overall methodology consisted of:
 
 ---
 
-## Feature Engineering
+## Feature Engineering:
 
 Feature engineering was performed to capture historical demand behaviour, recurring patterns, and relevant contextual information.
 
@@ -195,19 +195,21 @@ The main feature groups included:
 
 - **Target Leakage Prevention:** Rolling statistics were calculated using historical observations shifted by one day.
 - **Recursive Feature Updates:** Previously generated predictions were incorporated into the historical context when generating subsequent forecast days.
-- 
+  
 ---
 
-## Forecasting Approaches and Models
+## Forecasting Approaches and Models:
 
-### 1. Baseline Forecasting
+### 1. Baseline Forecasting:
 
 Two simple forecasting approaches were established as reference points for model evaluation:
 
 - **Naive Forecast:** Uses the most recently observed demand as the forecast for subsequent periods.
 - **Seasonal Naive Forecast:** Uses demand from the corresponding previous seasonal period as the forecast.
 
-### 2. Classical Statistical Forecasting
+
+
+### 2. Classical Statistical Forecasting:
 
 **SARIMA (Seasonal Autoregressive Integrated Moving Average)** was evaluated as a classical statistical forecasting benchmark.
 
@@ -220,7 +222,8 @@ Two simple forecasting approaches were established as reference points for model
 
 The model was evaluated separately from the multi-series machine-learning comparison.
 
-### 3. Machine Learning Forecasting
+
+### 3. Machine Learning Forecasting:
 
 Machine-learning models were developed to capture relationships between historical demand, temporal features, promotions, and other relevant variables across store–product-family combinations.
 
@@ -230,9 +233,10 @@ Machine-learning models were developed to capture relationships between historic
 | XGBoost | Gradient boosting using decision trees |
 
 Both models were tuned and evaluated through chronological backtesting.
+
 ---
 
-## Backtesting and Evaluation Strategy
+## Backtesting and Evaluation Strategy:
 
 A chronological backtesting strategy was implemented to evaluate forecasting performance while preserving the time order of observations.
 
@@ -240,7 +244,7 @@ Instead of randomly splitting the time-series data, the evaluation used historic
 
 ---
 
-### Backtesting Configuration
+### Backtesting Configuration:
 
 | Parameter | Configuration |
 |---|---|
@@ -259,7 +263,7 @@ Instead of randomly splitting the time-series data, the evaluation used historic
 
 ---
 
-### Evaluation Metrics
+### Evaluation Metrics:
 
 Three metrics were used to assess forecast accuracy:
 
@@ -276,7 +280,7 @@ The backtesting results and final model selection are presented in the next sect
 
 ---
 
-## Model Performance and Evaluation Results
+## Model Performance and Evaluation Results:
 
 The forecasting models were evaluated using the chronological backtesting strategy described in the previous section.
 
@@ -284,7 +288,7 @@ The comparison focused on three evaluation metrics: Mean Absolute Error (MAE), R
 
 ---
 
-### Backtesting Performance Comparison
+### Backtesting Performance Comparison:
 
 | Model | MAE | RMSE | WAPE |
 |---|---:|---:|---:|
@@ -294,7 +298,7 @@ The comparison focused on three evaluation metrics: Mean Absolute Error (MAE), R
 
 ---
 
-### SARIMA Benchmark Results
+### SARIMA Benchmark Results:
 
 SARIMA was evaluated separately on a representative store–product-family series (Store 44, GROCERY I) using four chronological backtesting origins and a 16-day forecasting horizon.
 
@@ -308,7 +312,7 @@ These results represent a single store–product-family series and are therefore
 
 ---
 
-### Model Selection
+### Model Selection:
 
 Tuned XGBoost achieved the best performance across all three evaluation metrics in the completed backtesting experiments.
 
@@ -326,11 +330,11 @@ Based on these results, **Tuned XGBoost was selected as the final forecasting mo
 
 ---
 
-## Final Model Training and Forecast Generation
+## Final Model Training and Forecast Generation:
 
 Following model selection, the tuned XGBoost model was trained using the available historical training data and used to generate recursive daily demand forecasts for the Kaggle test period.
 
-### Final Forecast Configuration
+### Final Forecast Configuration:
 
 | Parameter | Details |
 |---|---|
@@ -347,7 +351,7 @@ The output contains the required record identifiers and corresponding forecast v
 
 ---
 
-### Forecast Output Validation
+### Forecast Output Validation:
 
 The generated forecast file was validated for structural correctness and prediction integrity, including:
 
@@ -362,7 +366,7 @@ The generated forecast file was validated for structural correctness and predict
 ---
 
 
-## Interactive Forecasting Dashboard
+## Interactive Forecasting Dashboard:
 
 An interactive Streamlit dashboard was developed to make the generated demand forecasts accessible and easier to explore.
 
@@ -370,7 +374,7 @@ The dashboard reads the final forecast output and combines it with the supplied 
 
 ---
 
-### Dashboard Overview
+### Dashboard Overview:
 
 The overview section provides a summary of the generated forecasts through key performance indicators and visualisations.
 
@@ -385,7 +389,7 @@ The overview section provides a summary of the generated forecasts through key p
 
 ---
 
-### Forecast Exploration and Details
+### Forecast Exploration and Details:
 
 The detailed section allows users to filter forecast records and inspect the resulting demand predictions.
 
@@ -403,11 +407,11 @@ The dashboard is designed for exploring and analysing the generated predictions.
 
 ---
 
-## Project Architecture
+## Project Architecture:
 
 The project follows a modular structure, separating data preparation, forecasting, evaluation, and dashboard functionality.
 
-### Workflow Overview
+### Workflow Overview:
 
 ```text
 Historical Retail Datasets
@@ -441,7 +445,7 @@ Streamlit Dashboard
 ```
 ---
 
-### Reusable Components
+### Reusable Components:
 
 The forecasting workflow also includes reusable Python modules to avoid duplicating common functionality.
 
@@ -456,7 +460,7 @@ These modules support a more organised and reusable forecasting codebase.
 
 ---
 
-## Technology Stack
+## Technology Stack:
 
 | Category | Technologies |
 |---|---|
@@ -473,18 +477,18 @@ These modules support a more organised and reusable forecasting codebase.
 
 ---
 
-## Installation and Setup
+## Installation and Setup:
 
 Follow the steps below to set up the project locally.
 
-### 1. Clone the Repository
+### 1. Clone the Repository:
 
 ```bash
 git clone https://github.com/Swaransh-Mishra/multi-store-demand-forecasting.git
 cd multi-store-demand-forecasting
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create a Virtual Environment:
 
 ```bash
 python -m venv .venv
@@ -502,13 +506,13 @@ Activate the environment:
 source .venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### 3. Install Dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Download the Dataset
+### 4. Download the Dataset:
 
 Download the [Store Sales - Time Series Forecasting dataset](https://www.kaggle.com/competitions/store-sales-time-series-forecasting/data) from Kaggle.
 
@@ -525,7 +529,7 @@ data/
     └── transactions.csv
 ```
 
-### 5. Run the Notebooks
+### 5. Run the Notebooks:
 
 Execute the notebooks in the following order:
 
@@ -538,7 +542,7 @@ The forecasting notebook generates the final prediction file:
 outputs/final_forecast_submission.csv
 ```
 
-### 6. Launch the Streamlit Dashboard
+### 6. Launch the Streamlit Dashboard:
 
 Once the required forecast output and `data/raw/test.csv` are available, run:
 
@@ -550,7 +554,7 @@ The dashboard will open in your browser and allow you to explore and download th
 
 ---
 
-## Repository Structure
+## Repository Structure:
 
 ```text
 Multi-Store-Demand-Forecasting/
@@ -594,7 +598,7 @@ Multi-Store-Demand-Forecasting/
 
 ---
 
-## Project Limitations
+## Project Limitations:
 
 - The final forecasts cover the supplied Kaggle test period of August 16–31, 2017.
 - Final test-period accuracy cannot be independently measured because actual sales values are not provided in the supplied test dataset.
@@ -603,7 +607,7 @@ Multi-Store-Demand-Forecasting/
 
 ---
 
-## Future Improvements
+## Future Improvements:
 
 Potential extensions to the project include:
 
@@ -615,7 +619,7 @@ Potential extensions to the project include:
 
 ---
 
-## Conclusion
+## Conclusion:
 
 This project demonstrates an end-to-end retail demand forecasting solution, covering data preparation, exploratory analysis, feature engineering, model evaluation, and final forecast generation.
 
@@ -623,7 +627,7 @@ Through chronological backtesting, XGBoost was selected as the best-performing m
 
 ---
 
-### Connect with Me
+### Connect with Me:
 
 <p align="left">
 
